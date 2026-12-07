@@ -1,7 +1,5 @@
-// Add your Supabase project URL and publishable/anon key here.
-// This key is designed for browser use. Never put a service_role key here.
+// Public browser configuration only; never put a service_role key here.
 window.CAREERSCOPE_SUPABASE = {
-  url: '',
-  anonKey: ''
+  url: 'https://boapdeggvzwbfdbjgyvx.supabase.co',
+  anonKey: 'sb_publishable_T7ZaxcoCPCbVbUOjCTR2Sg_XZyX0lUM'
 };
-
