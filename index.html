@@ -75,5 +75,5 @@ document.getElementById('jobList').addEventListener('click',e=>{const button=e.t
 document.getElementById('resumeFile').addEventListener('change',e=>{const f=e.target.files[0];if(f){document.getElementById('uploadStatus').innerHTML=`<span style="color:#15987d">✓ ${esc(f.name)} selected</span> · File name saved for this browser session`;notify('Resume selected; parsing is not enabled yet')}});
 
 document.getElementById('activityChart').innerHTML=activityChart();document.getElementById('salaryChart').innerHTML=salarySvg();document.getElementById('experienceChart').innerHTML=experienceSvg();renderTopSkills();renderFeatured();restoreProfile();renderJobs();renderSkills();loadLiveJobs();
-</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js"></script><script src="auth.js"></script></body></html>
+</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0"></script><script src="supabase-config.js"></script><script src="auth.js"></script></body></html>
 
