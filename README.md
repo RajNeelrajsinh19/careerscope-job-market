@@ -30,7 +30,7 @@ Login and account-wide data sync use Supabase Auth and a Supabase Postgres table
 1. Create a Supabase project.
 2. In **SQL Editor**, run `supabase-schema.sql`. Row-level security limits every row to its signed-in owner.
 3. Copy the project URL and the browser-safe **publishable key** (or legacy `anon` key) from **Project Settings → API Keys** into `supabase-config.js`. Never use a `service_role` or secret key in the website.
-4. In **Authentication → URL Configuration**, add `https://rajneelrajsinh19.github.io` to allowed redirect URLs. Configure email confirmation if desired.
+4. In **Authentication → URL Configuration**, add `https://rajneelrajsinh19.github.io` to allowed redirect URLs. Set the exact Site URL and Redirect URL below. For public email signups, configure a custom SMTP provider; Supabase’s default mailer is restricted to team addresses.
 5. Push the changed files and wait for GitHub Pages to deploy. Users can then create accounts and sign in; profile, saved roles, alerts, and roadmap sync per account.
 
 CareerScope is configured for the project `careerscope-job-market` in the Mumbai region. In Supabase **Authentication → URL Configuration**, set the Site URL to `https://rajneelrajsinh19.github.io/careerscope-job-market/` and add that exact URL to Redirect URLs before using email-confirmed signup.
