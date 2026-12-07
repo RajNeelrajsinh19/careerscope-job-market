@@ -8,6 +8,8 @@ create table if not exists public.user_data (
 );
 
 alter table public.user_data enable row level security;
+revoke all on table public.user_data from anon;
+revoke truncate, references, trigger on table public.user_data from authenticated;
 
 drop policy if exists "Users read own CareerScope data" on public.user_data;
 create policy "Users read own CareerScope data" on public.user_data
