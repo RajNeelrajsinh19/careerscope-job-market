@@ -1,0 +1,13 @@
+{
+  "name": "careerscope-market-analytics",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Job market analytics dashboard with a server-side live job listings API proxy.",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
+
