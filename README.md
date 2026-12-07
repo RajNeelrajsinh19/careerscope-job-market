@@ -6,7 +6,7 @@ CareerScope is a responsive job market dashboard with live remote-job search and
 
 1. Create a public GitHub repository and add the contents of this folder at the repository root.
 2. In the repository, open **Settings → Pages** and set **Build and deployment → Source** to **GitHub Actions**.
-3. Open **Actions** and allow workflows if GitHub asks. The included workflow downloads the live feed, generates a fresh `jobs.json` in the build workspace, and publishes the site without pushing generated data back into the repository.
+3. Open **Actions** and allow workflows if GitHub asks. The included workflow downloads the live feed, updates `jobs.json`, and publishes the site.
 4. Open **Settings → Pages** to get the public website URL.
 
 The workflow refreshes the feed every eight hours (three calls per day), on each push to `main`, and when manually triggered. It publishes the current source listings, live skill tag counts, and posting-month counts. It does not save historical snapshots.
@@ -23,3 +23,14 @@ Live: current remote job listings, their available salary text, provider tags, a
 
 Illustrative examples: salary trend line, salary by location, hiring-growth percentages, skill salary premiums, and career forecast. These are not derived from a stored historical dataset or an AI model.
 
+## Per-user accounts and cloud sync
+
+Login and account-wide data sync use Supabase Auth and a Supabase Postgres table. The auth UI is included, but it stays in local-only mode until a project is connected.
+
+1. Create a Supabase project.
+2. In **SQL Editor**, run `supabase-schema.sql`. Row-level security limits every row to its signed-in owner.
+3. Copy the project URL and the browser-safe **publishable key** (or legacy `anon` key) from **Project Settings → API Keys** into `supabase-config.js`. Never use a `service_role` or secret key in the website.
+4. In **Authentication → URL Configuration**, add `https://rajneelrajsinh19.github.io` to allowed redirect URLs. Configure email confirmation if desired.
+5. Push the changed files and wait for GitHub Pages to deploy. Users can then create accounts and sign in; profile, saved roles, alerts, and roadmap sync per account.
+
+Until the site owner supplies the project URL and publishable key, sign-in cannot connect and data remains in the current browser only.
