@@ -6,7 +6,7 @@ CareerScope is a responsive job market dashboard with live remote-job search and
 
 1. Create a public GitHub repository and add the contents of this folder at the repository root.
 2. In the repository, open **Settings → Pages** and set **Build and deployment → Source** to **GitHub Actions**.
-3. Open **Actions** and allow workflows if GitHub asks. The included workflow downloads the live feed, updates `jobs.json`, and publishes the site.
+3. Open **Actions** and allow workflows if GitHub asks. The included workflow downloads the live feed, generates a fresh `jobs.json` in the build workspace, and publishes the site without pushing generated data back into the repository.
 4. Open **Settings → Pages** to get the public website URL.
 
 The workflow refreshes the feed every eight hours (three calls per day), on each push to `main`, and when manually triggered. It publishes the current source listings, live skill tag counts, and posting-month counts. It does not save historical snapshots.
