@@ -106,7 +106,7 @@
   }
 
   window.loadSavedTitles = () => readLocal('saved', []);
-  window.saveCareerScopeData = saveData;
+  window.saveCareerScopeData = (key, value) => saveData(key, value).then(ok => { if (key === "saved") notify(ok ? "Saved jobs synced to your account." : "Saved jobs are on this device; sign in to sync across devices."); return ok; });
   window.createAlert = () => {
     const alerts = readLocal('alerts', []);
     alerts.unshift({ query: document.getElementById('jobSearch').value.trim(), location: document.getElementById('locationFilter').value, createdAt: new Date().toISOString() });
