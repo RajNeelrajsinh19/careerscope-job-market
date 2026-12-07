@@ -33,4 +33,4 @@ Login and account-wide data sync use Supabase Auth and a Supabase Postgres table
 4. In **Authentication → URL Configuration**, add `https://rajneelrajsinh19.github.io` to allowed redirect URLs. Configure email confirmation if desired.
 5. Push the changed files and wait for GitHub Pages to deploy. Users can then create accounts and sign in; profile, saved roles, alerts, and roadmap sync per account.
 
-Until the site owner supplies the project URL and publishable key, sign-in cannot connect and data remains in the current browser only.
+CareerScope is configured for the project `careerscope-job-market` in the Mumbai region. In Supabase **Authentication → URL Configuration**, set the Site URL to `https://rajneelrajsinh19.github.io/careerscope-job-market/` and add that exact URL to Redirect URLs before using email-confirmed signup.
